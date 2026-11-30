@@ -511,7 +511,7 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
       body: body.toString(),
     }).catch(() => {});
 
-    // Conversão: cadastro finalizado (formulário válido e enviado) -> evento "Lead" no Meta Pixel
+    // Conversão: cadastro finalizado (formulário válido e enviado) -> "Lead" no Meta Pixel, conversão no Google Ads
     // e "generate_lead" no Google Tag Manager. Conta só uma vez por visita, mesmo com clique duplo.
     if (!leadTracked) {
       leadTracked = true;
@@ -521,6 +521,8 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
         content_category: data.faturamento,
         language: lang,
       }, { eventID: leadId });
+      // Google Ads — conversão "Botão página!" (transaction_id evita contagem duplicada)
+      window.gtag?.("event", "conversion", { send_to: "AW-18567112166/TMSeCKneycIdEObLvpVF", transaction_id: leadId });
       window.dataLayer?.push({ event: "generate_lead", lead_id: leadId, form: "avaliacao_estrategica", faturamento: data.faturamento, idioma: lang });
     }
 
