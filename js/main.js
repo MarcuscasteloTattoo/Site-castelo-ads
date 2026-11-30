@@ -117,7 +117,7 @@ $$(".lang-btn").forEach((b) => b.addEventListener("click", () => {
   window.dataLayer?.push({ event: "language_change", language: b.dataset.lang });
 }));
 
-/* Rastreamento (Meta Pixel; eventos no dataLayer só valem se um Tag Manager for instalado) */
+/* Rastreamento (Google Tag Manager / Meta Pixel) */
 function track(event, source) {
   window.dataLayer?.push({ event, source });
   if (event === "cta_form") window.fbq?.("trackCustom", "CTAtoForm", { source });
@@ -512,7 +512,7 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
     }).catch(() => {});
 
     // Conversão: cadastro finalizado (formulário válido e enviado) -> evento "Lead" no Meta Pixel
-    // e "generate_lead" no dataLayer (usado só se um Tag Manager for instalado). Conta só uma vez por visita.
+    // e "generate_lead" no Google Tag Manager. Conta só uma vez por visita, mesmo com clique duplo.
     if (!leadTracked) {
       leadTracked = true;
       const leadId = "lead-" + now.getTime() + "-" + Math.random().toString(36).slice(2, 8);
