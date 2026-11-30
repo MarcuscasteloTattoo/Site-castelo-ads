@@ -5,6 +5,9 @@
 const I18N = {
   /* ======================= PORTUGUÊS ======================= */
   pt: {
+    "thanks.title": "Recebemos seus dados!", "thanks.text": "Estamos te levando para o WhatsApp para agendar sua reunião estratégica.",
+    "thanks.button": "ABRIR O WHATSAPP", "thanks.back": "Voltar ao site",
+    "thanks.noLeadTitle": "Solicite sua avaliação", "thanks.noLeadText": "Preencha o formulário para agendar sua reunião estratégica com a Castelo Ads.", "thanks.form": "IR PARA O FORMULÁRIO",
     "meta.title": "Castelo Ads — Agência de tráfego pago para tatuadores",
     "meta.description": "Marketing para tatuadores e estúdios de tatuagem: gestão de tráfego pago para atrair clientes qualificados, no Brasil e no exterior.",
     "logo.home": "Castelo Ads — início",
@@ -135,6 +138,9 @@ const I18N = {
 
   /* ======================= ENGLISH ======================= */
   en: {
+    "thanks.title": "We got your details!", "thanks.text": "Taking you to WhatsApp to book your strategy meeting.",
+    "thanks.button": "OPEN WHATSAPP", "thanks.back": "Back to the website",
+    "thanks.noLeadTitle": "Request your assessment", "thanks.noLeadText": "Fill in the form to book your strategy meeting with Castelo Ads.", "thanks.form": "GO TO THE FORM",
     "meta.title": "Castelo Ads — Paid ads agency for tattoo artists",
     "meta.description": "Marketing for tattoo artists and tattoo studios: paid ads management to attract qualified clients, in Brazil and abroad.",
     "logo.home": "Castelo Ads — home",
@@ -265,6 +271,9 @@ const I18N = {
 
   /* ======================= ESPAÑOL ======================= */
   es: {
+    "thanks.title": "¡Recibimos tus datos!", "thanks.text": "Te estamos llevando a WhatsApp para agendar tu reunión estratégica.",
+    "thanks.button": "ABRIR WHATSAPP", "thanks.back": "Volver al sitio",
+    "thanks.noLeadTitle": "Solicita tu evaluación", "thanks.noLeadText": "Completa el formulario para agendar tu reunión estratégica con Castelo Ads.", "thanks.form": "IR AL FORMULARIO",
     "meta.title": "Castelo Ads — Agencia de publicidad pagada para tatuadores",
     "meta.description": "Marketing para tatuadores y estudios de tatuaje: gestión de publicidad pagada para atraer clientes calificados, en Brasil y en el exterior.",
     "logo.home": "Castelo Ads — inicio",

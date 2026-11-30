@@ -511,27 +511,27 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
       body: body.toString(),
     }).catch(() => {});
 
-    // Conversão: cadastro finalizado (formulário válido e enviado) -> "Lead" no Meta Pixel, conversão no Google Ads
-    // e "generate_lead" no Google Tag Manager. Conta só uma vez por visita, mesmo com clique duplo.
-    if (!leadTracked) {
-      leadTracked = true;
-      const leadId = "lead-" + now.getTime() + "-" + Math.random().toString(36).slice(2, 8);
-      window.fbq?.("track", "Lead", {
-        content_name: "Avaliação estratégica",
-        content_category: data.faturamento,
-        language: lang,
-      }, { eventID: leadId });
-      // Google Ads — conversão "Botão página!" (transaction_id evita contagem duplicada)
-      window.gtag?.("event", "conversion", { send_to: "AW-18567112166/TMSeCKneycIdEObLvpVF", transaction_id: leadId });
-      window.dataLayer?.push({ event: "generate_lead", lead_id: leadId, form: "avaliacao_estrategica", faturamento: data.faturamento, idioma: lang });
-    }
-
-    // 2) Abre o WhatsApp com a mensagem pronta, no idioma escolhido
+    // 2) Monta o link do WhatsApp com a mensagem pronta, no idioma escolhido
     let msg = `${t("wa.hello")}\n\n${t("wa.name")}: ${data.nome}\n${t("wa.phone")}: ${data.ddi} ${data.telefone}\n${t("wa.location")}: ${data.localizacao}\n${t("wa.revenue")}: ${revenueLabel}\nInstagram: ${instagram}`;
     if (data.problema) msg += `\n\n${t("wa.challenge")}: ${data.problema}`;
-    window.dataLayer?.push({ event: "form_continue_whatsapp" });
     const base = CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}` : "https://wa.me/";
-    window.open(`${base}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    const waUrl = `${base}?text=${encodeURIComponent(msg)}`;
+    window.dataLayer?.push({ event: "form_continue_whatsapp" });
+
+    if (leadTracked) return; // clique duplo: o lead já foi enviado
+    leadTracked = true;
+    const leadId = "lead-" + now.getTime() + "-" + Math.random().toString(36).slice(2, 8);
+    form.querySelector('button[type="submit"]').disabled = true;
+
+    // 3) Vai para a página de destino (obrigado.html). As conversões (Meta "Lead" e Google Ads)
+    //    disparam lá, quando a pessoa chega na página; depois ela segue para o WhatsApp.
+    try {
+      sessionStorage.setItem("castelo_lead", JSON.stringify({ id: leadId, wa: waUrl, faturamento: data.faturamento, lang }));
+      location.href = "obrigado.html";
+    } catch {
+      // Navegador sem sessionStorage: abre o WhatsApp direto, sem página de destino (sem conversão)
+      window.open(waUrl, "_blank", "noopener");
+    }
   });
 })();
 

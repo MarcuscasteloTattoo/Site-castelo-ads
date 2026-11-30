@@ -48,3 +48,13 @@ Para testar no computador: `npx serve` dentro da pasta e abra o endereço mostra
 
 No `index.html`, os arquivos `css/style.css`, `js/i18n.js` e `js/main.js` têm um número de versão (`?v=...`).
 Sempre que alterar um desses arquivos, mude esse número (ex.: `?v=20261107-3`) para que os visitantes recebam a versão nova na hora, em vez da cópia guardada no navegador.
+
+## Página de destino (obrigado.html) e conversões
+
+Depois que o formulário é validado e enviado, a pessoa vai para `obrigado.html`. Só nessa página disparam:
+- Meta Pixel: evento `Lead`
+- Google Ads: conversão `AW-18567112166/TMSeCKneycIdEObLvpVF`
+- dataLayer (GTM): evento `generate_lead`
+
+Depois de 2,5 s a pessoa segue para o WhatsApp com a mensagem pronta (ou clica no botão).
+Abrir `obrigado.html` direto ou recarregar a página não conta conversão. A página não aparece no Google (`noindex`).
