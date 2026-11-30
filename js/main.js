@@ -5,9 +5,8 @@
 
 /* ---------- CONFIGURAÇÕES: edite aqui ---------- */
 const CONFIG = {
-  // Número do WhatsApp com código do país, só dígitos (ex.: "5511999999999").
-  // Vazio = abre o WhatsApp sem destinatário, como no site atual.
-  whatsappNumber: "",
+  // Link do WhatsApp para onde a pessoa vai depois de enviar o formulário (página Obrigado).
+  whatsappUrl: "https://wa.me/5531972599897?text=Ol%C3%A1%21%20Acabei%20de%20preencher%20o%20formul%C3%A1rio%20no%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.",
   // Link do Instagram para o rodapé. Vazio = não mostra o link.
   instagramUrl: "",
   // Webhook do Make que recebe os cadastros do formulário.
@@ -511,11 +510,8 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
       body: body.toString(),
     }).catch(() => {});
 
-    // 2) Monta o link do WhatsApp com a mensagem pronta, no idioma escolhido
-    let msg = `${t("wa.hello")}\n\n${t("wa.name")}: ${data.nome}\n${t("wa.phone")}: ${data.ddi} ${data.telefone}\n${t("wa.location")}: ${data.localizacao}\n${t("wa.revenue")}: ${revenueLabel}\nInstagram: ${instagram}`;
-    if (data.problema) msg += `\n\n${t("wa.challenge")}: ${data.problema}`;
-    const base = CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}` : "https://wa.me/";
-    const waUrl = `${base}?text=${encodeURIComponent(msg)}`;
+    // 2) Link do WhatsApp de destino (definido em CONFIG.whatsappUrl)
+    const waUrl = CONFIG.whatsappUrl;
     window.dataLayer?.push({ event: "form_continue_whatsapp" });
 
     if (leadTracked) return; // clique duplo: o lead já foi enviado

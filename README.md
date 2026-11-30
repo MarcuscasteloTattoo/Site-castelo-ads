@@ -25,7 +25,7 @@ Para testar no computador: `npx serve` dentro da pasta e abra o endereço mostra
 
 ## Configurações (início de `js/main.js`)
 
-- `whatsappNumber`: número que recebe a mensagem, só dígitos (ex.: `5511999999999`). Vazio = abre o WhatsApp sem destinatário.
+- `whatsappUrl`: link do WhatsApp para onde a pessoa vai depois de enviar o formulário (página Obrigado).
 - `instagramUrl`: link do Instagram no rodapé (vazio = escondido).
 - `webhookUrl`: webhook do Make que recebe os cadastros do formulário.
 - `videoMode`: `"embed"` (vídeo toca na página) ou `"link"` (abre no Vimeo).
