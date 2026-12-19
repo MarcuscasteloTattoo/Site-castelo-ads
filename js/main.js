@@ -385,7 +385,10 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
     }
     return out;
   };
-  phone.addEventListener("input", () => { phone.value = mask(phone.value, country[2]); });
+  // Campo oculto "phone" (para o CRM): sempre o número completo, ex. +5511987654321
+  const phoneFull = $("#f-phone");
+  const syncPhone = () => { const d = phone.value.replace(/\D/g, ""); phoneFull.value = d ? ddiInput.value + d : ""; };
+  phone.addEventListener("input", () => { phone.value = mask(phone.value, country[2]); syncPhone(); });
 
   // Lista de países
   PHONE_COUNTRIES.forEach((c) => {
@@ -406,6 +409,7 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
     ddiLabel();
     phone.placeholder = c[2];
     phone.value = "";
+    syncPhone();
     $$("button", ddiList).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.code === c[0])));
     setOpen(false);
     if (focus) ddiBtn.focus();
@@ -485,7 +489,7 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
     // Os campos usam nomes padrão de CRM (full_name, phone, city, message); internamente e no Make
     // continuam com os nomes de sempre (nome, telefone, localizacao, problema).
     const fd = Object.fromEntries(new FormData(form));
-    const data = { nome: fd.full_name, ddi: fd.ddi, telefone: fd.phone, localizacao: fd.city,
+    const data = { nome: fd.full_name, ddi: fd.ddi, telefone: phone.value, localizacao: fd.city,
       instagram: fd.instagram, faturamento: fd.faturamento, problema: fd.message };
     for (const k in data) data[k] = String(data[k] ?? "").trim();
     data.faturamento = data.faturamento || "";
