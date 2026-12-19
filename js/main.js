@@ -385,10 +385,7 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
     }
     return out;
   };
-  // Campo oculto "phone" (para o CRM): sempre o número completo, ex. +5511987654321
-  const phoneFull = $("#f-phone");
-  const syncPhone = () => { const d = phone.value.replace(/\D/g, ""); phoneFull.value = d ? ddiInput.value + d : ""; };
-  phone.addEventListener("input", () => { phone.value = mask(phone.value, country[2]); syncPhone(); });
+  phone.addEventListener("input", () => { phone.value = mask(phone.value, country[2]); });
 
   // Lista de países
   PHONE_COUNTRIES.forEach((c) => {
@@ -409,7 +406,6 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
     ddiLabel();
     phone.placeholder = c[2];
     phone.value = "";
-    syncPhone();
     $$("button", ddiList).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.code === c[0])));
     setOpen(false);
     if (focus) ddiBtn.focus();
@@ -483,16 +479,45 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
   };
   fillUtm(); // registra a página de entrada e preenche as UTMs assim que o site abre
 
+  // "message" (para o CRM) é uma cópia do campo de desafio, que é uma caixa de texto
+  const challenge = $("#f-problema"), messageCopy = $("#f-message");
+  challenge.addEventListener("input", () => { messageCopy.value = challenge.value; });
+
+  // Lê os campos do formulário (nomes internos de sempre, usados na validação e no Make)
+  const readData = () => {
+    const data = { nome: $("#f-nome").value, ddi: ddiInput.value,
+      telefone: phone.dataset.display ?? phone.value, localizacao: $("#f-localizacao").value,
+      instagram: $("#f-instagram").value, faturamento: $("#f-faturamento").value, problema: challenge.value };
+    for (const k in data) data[k] = String(data[k] ?? "").trim();
+    return data;
+  };
+  const isValid = (data) => Object.entries(rules).every(([name, check]) => !check(data[name] || ""));
+
+  // Para o CRM: no instante do envio (formulário válido), o campo "phone" passa a ter o número
+  // completo com código do país (ex.: +5511987654321). Roda antes de qualquer outro script (captura).
+  const prepareForCrm = () => {
+    if (phone.dataset.display !== undefined) return;
+    const data = readData();
+    if (!isValid(data)) return;
+    messageCopy.value = challenge.value;
+    phone.dataset.display = phone.value;
+    phone.value = data.ddi + data.telefone.replace(/\D/g, "");
+  };
+  const restorePhone = () => {
+    if (phone.dataset.display === undefined) return;
+    phone.value = phone.dataset.display;
+    delete phone.dataset.display;
+  };
+  window.addEventListener("submit", (e) => { if (e.target === form) prepareForCrm(); }, true);
+  window.addEventListener("click", (e) => { if (e.target.closest?.('#lead-form button[type="submit"]')) prepareForCrm(); }, true);
+  window.addEventListener("pageshow", restorePhone); // voltar para a página: o campo mostra o número com máscara
+
   let leadTracked = false;
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     // Os campos usam nomes padrão de CRM (full_name, phone, city, message); internamente e no Make
     // continuam com os nomes de sempre (nome, telefone, localizacao, problema).
-    const fd = Object.fromEntries(new FormData(form));
-    const data = { nome: fd.full_name, ddi: fd.ddi, telefone: phone.value, localizacao: fd.city,
-      instagram: fd.instagram, faturamento: fd.faturamento, problema: fd.message };
-    for (const k in data) data[k] = String(data[k] ?? "").trim();
-    data.faturamento = data.faturamento || "";
+    const data = readData();
 
     const errors = {};
     for (const [name, check] of Object.entries(rules)) {
@@ -542,6 +567,7 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
     } catch {
       // Navegador sem sessionStorage: abre o WhatsApp direto, sem página de destino (sem conversão)
       window.open(waUrl, "_blank", "noopener");
+      restorePhone();
     }
   });
 })();

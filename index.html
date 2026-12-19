@@ -57,7 +57,7 @@
   <link rel="preload" href="fonts/montserrat-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="img/hero-team-v2.webp" imagesrcset="img/hero-team-v2-640.webp 640w, img/hero-team-v2.webp 1010w" imagesizes="(min-width: 1024px) 640px, (min-width: 640px) 520px, 138vw">
-  <link rel="stylesheet" href="css/style.css?v=20261218-2">
+  <link rel="stylesheet" href="css/style.css?v=20261218-3">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -271,15 +271,13 @@ src="https://www.facebook.com/tr?id=2211468486362071&amp;ev=PageView&amp;noscrip
           <label class="label" for="f-telefone" data-i18n="f.phone">Telefone (WhatsApp)</label>
           <div class="phone-row">
             <input type="hidden" name="ddi" id="f-ddi" value="+55">
-            <!-- Número completo com código do país (ex.: +5511987654321), lido pelo CRM -->
-            <input type="hidden" name="phone" id="f-phone">
             <div class="ddi">
               <button type="button" class="ddi-btn" id="ddi-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="+55 — código do país">
                 <img id="ddi-flag" src="flags/br-40.png" alt="" width="24" height="16"><span id="ddi-code">+55</span>
               </button>
               <ul class="ddi-list" id="ddi-list" role="listbox" hidden></ul>
             </div>
-            <input class="input" id="f-telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(99) 99999-9999">
+            <input class="input" id="f-telefone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(99) 99999-9999">
           </div>
         </div>
 
@@ -310,15 +308,17 @@ src="https://www.facebook.com/tr?id=2211468486362071&amp;ev=PageView&amp;noscrip
 
         <label class="field span-2" data-field="problema">
           <span class="label" data-i18n="f.challenge">Qual é seu maior desafio para crescer atualmente?</span>
-          <textarea class="input" id="f-problema" name="message" rows="4" maxlength="600" data-i18n-attr="placeholder:f.challengePh" placeholder="Ex.: quero atrair clientes que valorizem meu trabalho e aumentar meu faturamento com mais previsibilidade."></textarea>
+          <textarea class="input" id="f-problema" rows="4" maxlength="600" data-i18n-attr="placeholder:f.challengePh" placeholder="Ex.: quero atrair clientes que valorizem meu trabalho e aumentar meu faturamento com mais previsibilidade."></textarea>
         </label>
 
-        <!-- UTMs da visita (preenchidas pela URL em js/main.js), lidas pelo rastreamento do CRM -->
-        <input type="hidden" name="utm_source" id="f-utm_source">
-        <input type="hidden" name="utm_medium" id="f-utm_medium">
-        <input type="hidden" name="utm_campaign" id="f-utm_campaign">
-        <input type="hidden" name="utm_content" id="f-utm_content">
-        <input type="hidden" name="utm_term" id="f-utm_term">
+        <!-- Campos para o rastreamento do CRM: invisíveis para o visitante, mas não do tipo "hidden"
+             (o CRM ignora campos hidden e caixas de texto). Preenchidos por js/main.js. -->
+        <input type="text" class="sr-only" name="message" id="f-message" tabindex="-1" aria-hidden="true" autocomplete="off">
+        <input type="text" class="sr-only" name="utm_source" id="f-utm_source" tabindex="-1" aria-hidden="true" autocomplete="off">
+        <input type="text" class="sr-only" name="utm_medium" id="f-utm_medium" tabindex="-1" aria-hidden="true" autocomplete="off">
+        <input type="text" class="sr-only" name="utm_campaign" id="f-utm_campaign" tabindex="-1" aria-hidden="true" autocomplete="off">
+        <input type="text" class="sr-only" name="utm_content" id="f-utm_content" tabindex="-1" aria-hidden="true" autocomplete="off">
+        <input type="text" class="sr-only" name="utm_term" id="f-utm_term" tabindex="-1" aria-hidden="true" autocomplete="off">
 
         <button type="submit" class="btn-whatsapp span-2" data-i18n="f.submit">AGENDAR REUNIÃO ESTRATÉGICA</button>
       </form>
@@ -365,7 +365,7 @@ src="https://www.facebook.com/tr?id=2211468486362071&amp;ev=PageView&amp;noscrip
   </div>
 </footer>
 
-<script src="js/i18n.js?v=20261218-2"></script>
-<script src="js/main.js?v=20261218-2"></script>
+<script src="js/i18n.js?v=20261218-3"></script>
+<script src="js/main.js?v=20261218-3"></script>
 </body>
 </html>
