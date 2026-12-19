@@ -57,7 +57,7 @@
   <link rel="preload" href="fonts/montserrat-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="img/hero-team-v2.webp" imagesrcset="img/hero-team-v2-640.webp 640w, img/hero-team-v2.webp 1010w" imagesizes="(min-width: 1024px) 640px, (min-width: 640px) 520px, 138vw">
-  <link rel="stylesheet" href="css/style.css?v=20261130-5">
+  <link rel="stylesheet" href="css/style.css?v=20261218-1">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -264,7 +264,7 @@ src="https://www.facebook.com/tr?id=2211468486362071&amp;ev=PageView&amp;noscrip
       <form class="lead-form" id="lead-form" novalidate>
         <label class="field" data-field="nome">
           <span class="label" data-i18n="f.name">Nome</span>
-          <input class="input" id="f-nome" name="nome" autocomplete="name" maxlength="100">
+          <input class="input" id="f-nome" name="full_name" autocomplete="name" maxlength="100">
         </label>
 
         <div class="field" data-field="telefone">
@@ -277,13 +277,13 @@ src="https://www.facebook.com/tr?id=2211468486362071&amp;ev=PageView&amp;noscrip
               </button>
               <ul class="ddi-list" id="ddi-list" role="listbox" hidden></ul>
             </div>
-            <input class="input" id="f-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(99) 99999-9999">
+            <input class="input" id="f-telefone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(99) 99999-9999">
           </div>
         </div>
 
         <label class="field" data-field="localizacao">
           <span class="label" data-i18n="f.location">Localização (cidade / país)</span>
-          <input class="input" id="f-localizacao" name="localizacao" maxlength="100">
+          <input class="input" id="f-localizacao" name="city" maxlength="100">
         </label>
 
         <label class="field" data-field="instagram">
@@ -308,8 +308,15 @@ src="https://www.facebook.com/tr?id=2211468486362071&amp;ev=PageView&amp;noscrip
 
         <label class="field span-2" data-field="problema">
           <span class="label" data-i18n="f.challenge">Qual é seu maior desafio para crescer atualmente?</span>
-          <textarea class="input" id="f-problema" name="problema" rows="4" maxlength="600" data-i18n-attr="placeholder:f.challengePh" placeholder="Ex.: quero atrair clientes que valorizem meu trabalho e aumentar meu faturamento com mais previsibilidade."></textarea>
+          <textarea class="input" id="f-problema" name="message" rows="4" maxlength="600" data-i18n-attr="placeholder:f.challengePh" placeholder="Ex.: quero atrair clientes que valorizem meu trabalho e aumentar meu faturamento com mais previsibilidade."></textarea>
         </label>
+
+        <!-- UTMs da visita (preenchidas pela URL em js/main.js), lidas pelo rastreamento do CRM -->
+        <input type="hidden" name="utm_source" id="f-utm_source">
+        <input type="hidden" name="utm_medium" id="f-utm_medium">
+        <input type="hidden" name="utm_campaign" id="f-utm_campaign">
+        <input type="hidden" name="utm_content" id="f-utm_content">
+        <input type="hidden" name="utm_term" id="f-utm_term">
 
         <button type="submit" class="btn-whatsapp span-2" data-i18n="f.submit">AGENDAR REUNIÃO ESTRATÉGICA</button>
       </form>
@@ -356,7 +363,7 @@ src="https://www.facebook.com/tr?id=2211468486362071&amp;ev=PageView&amp;noscrip
   </div>
 </footer>
 
-<script src="js/i18n.js?v=20261130-5"></script>
-<script src="js/main.js?v=20261130-5"></script>
+<script src="js/i18n.js?v=20261218-1"></script>
+<script src="js/main.js?v=20261218-1"></script>
 </body>
 </html>

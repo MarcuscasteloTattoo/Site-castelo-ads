@@ -440,7 +440,7 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
       field?.appendChild(el("span", { class: "field-error", "data-key": key }, t(key)));
     }
     const first = Object.keys(errors)[0];
-    if (first && focus) form.querySelector(`[name="${first}"]`)?.focus();
+    if (first && focus) form.querySelector(`[data-field="${first}"] .input`)?.focus();
   };
   onLangChange.push(() => {
     ddiLabel();
@@ -470,13 +470,24 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
       os: /Windows/.test(ua) ? "Windows" : /Android/.test(ua) ? "Android" : /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Mac OS X/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "Outro",
     };
   }
-  visitInfo(); // registra a página de entrada assim que o site abre
+  // Preenche os campos ocultos de UTM (lidos pelo rastreamento do CRM) com as UTMs da visita
+  const fillUtm = () => {
+    const v = visitInfo();
+    const set = (k, val) => { const el = form.querySelector(`input[name="${k}"]`); if (el) el.value = val || ""; };
+    set("utm_source", v.utmSource); set("utm_medium", v.utmMedium); set("utm_campaign", v.utmCampaign);
+    set("utm_content", v.utmContent); set("utm_term", v.utmTerm);
+  };
+  fillUtm(); // registra a página de entrada e preenche as UTMs assim que o site abre
 
   let leadTracked = false;
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(form));
-    for (const k in data) data[k] = String(data[k]).trim();
+    // Os campos usam nomes padrão de CRM (full_name, phone, city, message); internamente e no Make
+    // continuam com os nomes de sempre (nome, telefone, localizacao, problema).
+    const fd = Object.fromEntries(new FormData(form));
+    const data = { nome: fd.full_name, ddi: fd.ddi, telefone: fd.phone, localizacao: fd.city,
+      instagram: fd.instagram, faturamento: fd.faturamento, problema: fd.message };
+    for (const k in data) data[k] = String(data[k] ?? "").trim();
     data.faturamento = data.faturamento || "";
 
     const errors = {};
