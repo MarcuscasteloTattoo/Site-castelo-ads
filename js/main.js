@@ -56,6 +56,21 @@ const PHONE_COUNTRIES = [
   ["ar", "+54", "99 9999-9999"],
 ];
 
+/* Idioma da página -> país do telefone (trocar o idioma troca o país; trocar o país NÃO troca o idioma) */
+const LANG_PHONE_COUNTRY = { pt: "br", en: "us", es: "es" };
+
+/* Moeda das faixas de faturamento conforme o país do telefone.
+   Os números NÃO são convertidos: "R$ 3 a 6 mil" vira "€ 3 a 6 mil", "$ 3 a 6 mil", "CHF 3 a 6 mil"... */
+const COUNTRY_CURRENCY = { br: "R$", us: "$", ar: "$", ca: "CA$", au: "A$", gb: "£", ch: "CHF", se: "SEK" }; // demais: €
+const currencyOf = (code) => COUNTRY_CURRENCY[code] || "€";
+/* Faixas de faturamento (em mil por mês) e o texto de cada idioma */
+const REVENUE_RANGES = [[null, 5], [5, 10], [10, 20], [20, 50], [50, 100], [100, 200], [200, null]];
+const REVENUE_TEXT = {
+  pt: { upTo: (s, b) => `Até ${s} ${b} mil/mês`, range: (s, a, b) => `${s} ${a} a ${b} mil/mês`, over: (s, a) => `Acima de ${s} ${a} mil/mês` },
+  en: { upTo: (s, b) => `Up to ${s}${/[A-Z]$/.test(s) ? " " : ""}${b}k/month`, range: (s, a, b) => `${s}${/[A-Z]$/.test(s) ? " " : ""}${a}k–${b}k/month`, over: (s, a) => `Over ${s}${/[A-Z]$/.test(s) ? " " : ""}${a}k/month` },
+  es: { upTo: (s, b) => `Hasta ${s} ${b} mil/mes`, range: (s, a, b) => `${s} ${a} a ${b} mil/mes`, over: (s, a) => `Más de ${s} ${a} mil/mes` },
+};
+
 /* ---------- Utilitários ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -398,6 +413,17 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
   });
   const setOpen = (open) => { ddiList.hidden = !open; ddiBtn.setAttribute("aria-expanded", String(open)); };
   const ddiLabel = () => ddiBtn.setAttribute("aria-label", `${country[1]} — ${t("f.ddi")}`);
+  // Faixas de faturamento: texto no idioma da página e moeda do país do telefone.
+  // O "value" de cada opção não muda (é o que vai para o Make).
+  const revenueOptions = [...$("#f-faturamento").options].filter((o) => o.value);
+  function renderRevenue() {
+    const tx = REVENUE_TEXT[lang] || REVENUE_TEXT.pt, sym = currencyOf(country[0]);
+    revenueOptions.forEach((o, i) => {
+      const [a, b] = REVENUE_RANGES[i];
+      o.textContent = a === null ? tx.upTo(sym, b) : b === null ? tx.over(sym, a) : tx.range(sym, a, b);
+    });
+  }
+
   function choose(c, focus = true) {
     country = c;
     ddiInput.value = c[1];
@@ -406,6 +432,7 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
     ddiLabel();
     phone.placeholder = c[2];
     phone.value = "";
+    renderRevenue();
     $$("button", ddiList).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.code === c[0])));
     setOpen(false);
     if (focus) ddiBtn.focus();
@@ -443,6 +470,11 @@ $$("[data-cta]").forEach((a) => a.addEventListener("click", () => track("cta_for
     if (first && focus) form.querySelector(`[data-field="${first}"] .input`)?.focus();
   };
   onLangChange.push(() => {
+    // Trocar o idioma troca o país do telefone (BR -> Brasil, EN -> EUA, ES -> Espanha).
+    // Como na troca manual de país, o número digitado é limpo (o formato do país mudou).
+    const target = PHONE_COUNTRIES.find((c) => c[0] === LANG_PHONE_COUNTRY[lang]);
+    if (target && target !== country) choose(target, false);
+    else renderRevenue();
     ddiLabel();
     $$(".field-error", form).forEach((n) => { n.textContent = t(n.dataset.key); });
   });

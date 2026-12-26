@@ -66,7 +66,7 @@ const I18N = {
     "results.text": "Prints reais dos grupos de acompanhamento, como os clientes relatam as vendas e agendamentos vindos dos anúncios.",
 
     "about.title": "Quem é a Castelo Ads?",
-    "about.alt": "Equipe Castelo Ads reunida com tatuadores no estande Tatuador de Elite",
+    "about.alt": "Equipe Castelo Ads reunida no estande Tatuador de Elite, em evento de tatuagem",
     "about.text": "A Castelo Ads é uma agência dedicada a tatuadores e estúdios de tatuagem. Entendemos a linguagem, o público e o ritmo desse mercado — e usamos isso para criar campanhas com mais critério.",
 
     "contact.eyebrow": "Contato",
@@ -75,8 +75,8 @@ const I18N = {
     "f.name": "Nome", "f.phone": "Telefone (WhatsApp)", "f.ddi": "código do país",
     "f.location": "Localização (cidade / país)", "f.instagram": "Instagram (@)", "f.instagramPh": "@seuestudio",
     "f.revenue": "Faturamento mensal", "f.select": "Selecione",
-    "rev1": "Até R$ 3 mil/mês", "rev2": "R$ 3 a 6 mil/mês", "rev3": "R$ 6 a 10 mil/mês", "rev4": "R$ 10 a 20 mil/mês",
-    "rev5": "R$ 20 a 30 mil/mês", "rev6": "R$ 30 a 40 mil/mês", "rev7": "Acima de R$ 40 mil/mês",
+    "rev1": "Até R$ 5 mil/mês", "rev2": "R$ 5 a 10 mil/mês", "rev3": "R$ 10 a 20 mil/mês", "rev4": "R$ 20 a 50 mil/mês",
+    "rev5": "R$ 50 a 100 mil/mês", "rev6": "R$ 100 a 200 mil/mês", "rev7": "Acima de R$ 200 mil/mês",
     "f.challenge": "Qual é seu maior desafio para crescer atualmente?",
     "f.challengePh": "Ex.: quero atrair clientes que valorizem meu trabalho e aumentar meu faturamento com mais previsibilidade.",
     "f.submit": "AGENDAR REUNIÃO ESTRATÉGICA",
@@ -199,7 +199,7 @@ const I18N = {
     "results.text": "Real screenshots from our client follow-up groups, showing how clients report the sales and bookings that came from the ads.",
 
     "about.title": "Who is Castelo Ads?",
-    "about.alt": "Castelo Ads team with tattoo artists at the Tatuador de Elite booth",
+    "about.alt": "Castelo Ads team at the Tatuador de Elite booth at a tattoo event",
     "about.text": "Castelo Ads is an agency dedicated to tattoo artists and tattoo studios. We understand the language, the audience and the pace of this market, and we use that to build smarter campaigns.",
 
     "contact.eyebrow": "Contact",
@@ -208,8 +208,8 @@ const I18N = {
     "f.name": "Name", "f.phone": "Phone (WhatsApp)", "f.ddi": "country code",
     "f.location": "Location (city / country)", "f.instagram": "Instagram (@)", "f.instagramPh": "@yourstudio",
     "f.revenue": "Monthly revenue", "f.select": "Select",
-    "rev1": "Up to R$3k/month", "rev2": "R$3k–6k/month", "rev3": "R$6k–10k/month", "rev4": "R$10k–20k/month",
-    "rev5": "R$20k–30k/month", "rev6": "R$30k–40k/month", "rev7": "Over R$40k/month",
+    "rev1": "Up to R$5k/month", "rev2": "R$5k–10k/month", "rev3": "R$10k–20k/month", "rev4": "R$20k–50k/month",
+    "rev5": "R$50k–100k/month", "rev6": "R$100k–200k/month", "rev7": "Over R$200k/month",
     "f.challenge": "What is your biggest challenge to growing right now?",
     "f.challengePh": "E.g. I want to attract clients who value my work and grow my revenue more predictably.",
     "f.submit": "BOOK A STRATEGY MEETING",
@@ -332,7 +332,7 @@ const I18N = {
     "results.text": "Capturas reales de los grupos de seguimiento, donde los clientes cuentan las ventas y citas que llegaron por los anuncios.",
 
     "about.title": "¿Quién es Castelo Ads?",
-    "about.alt": "Equipo de Castelo Ads con tatuadores en el stand Tatuador de Elite",
+    "about.alt": "Equipo de Castelo Ads en el stand Tatuador de Elite, en un evento de tatuaje",
     "about.text": "Castelo Ads es una agencia dedicada a tatuadores y estudios de tatuaje. Entendemos el lenguaje, el público y el ritmo de este mercado, y lo usamos para crear campañas con más criterio.",
 
     "contact.eyebrow": "Contacto",
@@ -341,8 +341,8 @@ const I18N = {
     "f.name": "Nombre", "f.phone": "Teléfono (WhatsApp)", "f.ddi": "código de país",
     "f.location": "Ubicación (ciudad / país)", "f.instagram": "Instagram (@)", "f.instagramPh": "@tuestudio",
     "f.revenue": "Facturación mensual", "f.select": "Selecciona",
-    "rev1": "Hasta R$ 3 mil/mes", "rev2": "R$ 3 a 6 mil/mes", "rev3": "R$ 6 a 10 mil/mes", "rev4": "R$ 10 a 20 mil/mes",
-    "rev5": "R$ 20 a 30 mil/mes", "rev6": "R$ 30 a 40 mil/mes", "rev7": "Más de R$ 40 mil/mes",
+    "rev1": "Hasta R$ 5 mil/mes", "rev2": "R$ 5 a 10 mil/mes", "rev3": "R$ 10 a 20 mil/mes", "rev4": "R$ 20 a 50 mil/mes",
+    "rev5": "R$ 50 a 100 mil/mes", "rev6": "R$ 100 a 200 mil/mes", "rev7": "Más de R$ 200 mil/mes",
     "f.challenge": "¿Cuál es tu mayor desafío para crecer actualmente?",
     "f.challengePh": "Ej.: quiero atraer clientes que valoren mi trabajo y aumentar mi facturación con más previsibilidad.",
     "f.submit": "AGENDAR REUNIÓN ESTRATÉGICA",
